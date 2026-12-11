@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Matrículas | Colegio Adventista Libertad</title>
+  <link rel="stylesheet" href="/public/styles.css">
+</head>
+<body>
+
+  <!-- PANTALLA INICIAL (SPLASH / BIENVENIDA) -->
+  <section id="welcome-screen" class="welcome-screen">
+    <div class="welcome-panel">
+      <img src="/assets/escudo.png" alt="Escudo Colegio Adventista Libertad" class="welcome-logo">
+      <h1>Colegio Adventista Libertad</h1>
+      <p class="motto">"Educar es redimir"</p>
+      <p class="subtitle">Sistema Institucional de Gestión de Matrículas y Admisiones</p>
+      <button id="btn-enter" class="btn-enter">Entrar</button>
+    </div>
+  </section>
+
+  <!-- APLICATIVO PRINCIPAL -->
+  <div id="main-app" class="main-app hidden">
+    
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="top-header">
+      <div class="header-left">
+        <img src="/assets/escudo.png" alt="Escudo" class="header-logo">
+        <div class="header-titles">
+          <h2>Colegio Adventista Libertad</h2>
+          <span>"Educar es redimir" • Bucaramanga</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="badge-year">Año Lectivo 2027</span>
+        <button id="btn-exit" class="btn-outline-white" title="Volver al inicio">Salir</button>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- SECCIÓN 1: PANEL DE INDICADORES (KPIs) -->
+      <section class="card-section">
+        <div class="section-header">
+          <img src="/assets/escudo.png" alt="Escudo" class="section-logo">
+          <h3>Resumen General de Matrículas</h3>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-blue">
+            <span class="kpi-label">Total Matriculados</span>
+            <strong id="kpi-total" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-green">
+            <span class="kpi-label">Preescolar</span>
+            <strong id="kpi-preescolar" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-blue-light">
+            <span class="kpi-label">Primaria</span>
+            <strong id="kpi-primaria" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-green">
+            <span class="kpi-label">Bachillerato</span>
+            <strong id="kpi-bachillerato" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-red">
+            <span class="kpi-label">Docs. Pendientes</span>
+            <strong id="kpi-pendientes" class="kpi-value">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: FORMULARIO DE MATRÍCULA -->
+      <section class="card-section">
+        <div class="section-header">
+          <img src="/assets/escudo.png" alt="Escudo" class="section-logo">
+          <h3>Registro de Nueva Matrícula</h3>
+        </div>
+
+        <form id="enrollment-form" class="form-grid">
+          <!-- Datos del Estudiante -->
+          <div class="form-block">
+            <h4>1. Datos del Estudiante</h4>
+            <div class="input-row">
+              <div class="input-group">
+                <label for="student-name">Nombres y Apellidos *</label>
+                <input type="text" id="student-name" placeholder="Ej: Samuel David Torres" required>
+              </div>
+              <div class="input-group">
+                <label for="doc-type">Tipo de Documento *</label>
+                <select id="doc-type" required>
+                  <option value="RC">Registro Civil (RC)</option>
+                  <option value="TI">Tarjeta de Identidad (TI)</option>
+                  <option value="CC">Cédula de Ciudadanía (CC)</option>
+                  <option value="PPT">Permiso Protección Temporal</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="doc-number">Número de Documento *</label>
+                <input type="text" id="doc-number" placeholder="Ej: 1098765432" required>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="section-select">Sección Académica *</label>
+                <select id="section-select" required>
+                  <option value="">-- Seleccione Sección --</option>
+                  <option value="Preescolar">Preescolar</option>
+                  <option value="Primaria">Primaria</option>
+                  <option value="Bachillerato">Bachillerato</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="grade-select">Grado *</label>
+                <select id="grade-select" required disabled>
+                  <option value="">-- Primero elija sección --</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="student-eps">EPS / Salud *</label>
+                <input type="text" id="student-eps" placeholder="Ej: Sanitas, Sura, Nueva EPS" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Datos del Acudiente -->
+          <div class="form-block">
+            <h4>2. Datos del Acudiente Responsable</h4>
+            <div class="input-row">
+              <div class="input-group">
+                <label for="guardian-name">Nombre del Acudiente *</label>
+                <input type="text" id="guardian-name" placeholder="Ej: Martha Lucía Gómez" required>
+              </div>
+              <div class="input-group">
+                <label for="guardian-phone">Teléfono / WhatsApp *</label>
+                <input type="tel" id="guardian-phone" placeholder="Ej: 315 456 7890" required>
+              </div>
+              <div class="input-group">
+                <label for="guardian-email">Correo Electrónico</label>
+                <input type="email" id="guardian-email" placeholder="acudiente@correo.com">
+              </div>
+            </div>
+          </div>
+
+          <!-- Checklist Documental -->
+          <div class="form-block">
+            <h4>3. Control de Requisitos y Contrato Educativo</h4>
+            <p class="helper-text">Marque los documentos entregados en físico o digital. Si falta alguno, el estado quedará como "Pendiente".</p>
+            <div class="checklist-grid">
+              <label class="check-item">
+                <input type="checkbox" class="doc-check" value="Documento de Identidad"> Documento de Identidad
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="doc-check" value="Certificado de Notas"> Certificado de Notas Anterior
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="doc-check" value="Paz y Salvo"> Paz y Salvo Institucional
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="doc-check" value="Certificado Médico / Vacunas"> Certificado Médico / Vacunas
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="doc-check" value="Contrato Educativo Firmado"> Contrato Educativo y Pagaré Firmado
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" id="btn-clear" class="btn-secondary">Limpiar Campos</button>
+            <button type="submit" class="btn-primary-green">Guardar Matrícula</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECCIÓN 3: DIRECTORIO DE MATRICULADOS -->
+      <section class="card-section">
+        <div class="section-header">
+          <img src="/assets/escudo.png" alt="Escudo" class="section-logo">
+          <h3>Directorio de Estudiantes Matriculados</h3>
+        </div>
+
+        <div class="filters-bar">
+          <input type="text" id="search-input" placeholder="Buscar por nombre o documento...">
+          <select id="filter-section">
+            <option value="Todas">Todas las Secciones</option>
+            <option value="Preescolar">Preescolar</option>
+            <option value="Primaria">Primaria</option>
+            <option value="Bachillerato">Bachillerato</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="students-table">
+            <thead>
+              <tr>
+                <th>Documento</th>
+                <th>Estudiante</th>
+                <th>Sección</th>
+                <th>Grado</th>
+                <th>Acudiente / Contacto</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody">
+              <!-- Se llena dinámicamente con JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL COMPROBANTE DE MATRÍCULA -->
+  <div id="receipt-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="section-header modal-header-top">
+        <img src="/assets/escudo.png" alt="Escudo" class="section-logo">
+        <div>
+          <h3>Comprobante Oficial de Matrícula</h3>
+          <small>Colegio Adventista Libertad • "Educar es redimir"</small>
+        </div>
+        <button id="close-modal" class="btn-close">&times;</button>
+      </div>
+      <div id="receipt-body" class="receipt-body">
+        <!-- Detalles generados por JS -->
+      </div>
+      <div class="modal-footer">
+        <button onclick="window.print()" class="btn-primary-blue">Imprimir / Guardar PDF</button>
+        <button id="btn-close-footer" class="btn-secondary">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
